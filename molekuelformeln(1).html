@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moleküle und Dipole – Aufgaben mit Hilfe</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#17283d;--mut:#5b6b7e;--a:#0f8a9d;--at:#d9f1f5;--b:#d9650f;--bt:#fde9d9;--ok:#1b8a4b;--okt:#dff3e6;--no:#b3261e;--not:#fbe4e2;--ln:#d5dde6}
+@media(prefers-color-scheme:dark){:root{--bg:#10171f;--card:#192330;--ink:#e8eef5;--mut:#9fb0c2;--a:#4cc3d6;--at:#16363d;--b:#f28c43;--bt:#3b2616;--ok:#5fd18e;--okt:#16341f;--no:#ff8a80;--not:#3d1b19;--ln:#2e3b4b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+nav button{flex:1 1 90px;min-height:48px;border:2px solid var(--ln);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+nav button.A{border-color:var(--a)}nav button.B{border-color:var(--b)}
+nav button[aria-current=true].A{background:var(--a);color:#fff}
+nav button[aria-current=true].B{background:var(--b);color:#fff}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px}
+.task{border-left:6px solid var(--a)}.task.B{border-left-color:var(--b)}
+.lab{display:block;font-weight:600;margin:12px 0 4px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ln);border-radius:10px;padding:10px;min-height:48px}
+textarea{min-height:76px}
+.btn{min-height:48px;padding:10px 18px;border:0;border-radius:10px;font:inherit;font-weight:700;background:var(--a);color:#fff;cursor:pointer;margin:12px 8px 0 0}
+.B .btn,.btn.B{background:var(--b)}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ln)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.fb{border-radius:10px;padding:10px 14px;margin-top:12px}
+.fb.ok{background:var(--okt)}.fb.part{background:var(--bt)}.fb.no{background:var(--not)}
+.fb ul{margin:6px 0 0;padding-left:22px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin:8px 0;padding:10px 14px;border:2px solid var(--ln);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.good{border-color:var(--ok);background:var(--okt)}.opt.bad{border-color:var(--no);background:var(--not)}
+.know{background:var(--at);border-radius:10px;padding:10px 14px;margin:10px 0}
+.B .know{background:var(--bt)}
+.prog{display:flex;gap:6px;margin:4px 0 10px}.prog i{flex:1;height:8px;border-radius:4px;background:var(--ln)}.prog i.on{background:var(--a)}.B .prog i.on{background:var(--b)}
+svg{width:100%;max-width:560px;height:auto;display:block;margin:6px auto;color:var(--ink)}
+svg .sym{font:700 28px "Avenir Next",system-ui,sans-serif;fill:currentColor;text-anchor:middle}
+svg circle{fill:currentColor}svg line{stroke:currentColor;stroke-width:3;stroke-linecap:round}
+svg .tx{font:600 17px system-ui,sans-serif;fill:currentColor;text-anchor:middle}
+svg .pl{fill:var(--b);font-weight:700}svg .mi{fill:var(--a);font-weight:700}
+svg .hl{stroke:var(--b);fill:none;stroke-width:3}svg .ds{stroke:var(--b);stroke-dasharray:6 6}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid var(--ln);padding:4px 10px;text-align:center}
+svg.glow circle.bnd,svg.glow circle.sgl{fill:var(--b)}svg.glow line.bnd{stroke:var(--b);stroke-width:5}svg.glow circle.nbd{fill:var(--a)}svg.glow line.nbd{stroke:var(--a);stroke-width:4}
+svg.glow circle.bnd,svg.glow circle.sgl,svg.glow circle.nbd{transform-box:fill-box;transform-origin:center;animation:pop .8s ease-out 2}
+@keyframes pop{50%{transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){svg.glow *{animation:none!important}}
+.hide{display:none}
+</style></head><body><main>
+<h1>Moleküle und Dipole</h1>
+<p class="sub">Wähle eine Aufgabe. Löse sie zuerst allein, danach bekommst du eine Rückmeldung und auf Wunsch Hilfe Schritt für Schritt.</p>
+<nav id="nav" aria-label="Aufgaben"></nav>
+<div id="app"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const N=s=>(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[–—]/g,'-');
+const has=(s,r)=>r.test(N(s));
+/* ---- Zeichenhilfen: Elektronen als Punkte oder Striche ---- */
+const OFF={t:[0,-26],r:[26,0],b:[0,26],l:[-26,0]};
+function pr(x,y,v,k,ln){if(!v)return'';const[cx,cy]=[x+OFF[k][0],y+OFF[k][1]],h=k=='t'||k=='b';
+ if(v==1)return`<circle class="sgl" cx="${cx}" cy="${cy}" r="3.5"/>`;
+ if(ln)return h?`<line class="nbd" x1="${cx-9}" x2="${cx+9}" y1="${cy}" y2="${cy}"/>`:`<line class="nbd" x1="${cx}" x2="${cx}" y1="${cy-9}" y2="${cy+9}"/>`;
+ return h?`<circle class="nbd" cx="${cx-6}" cy="${cy}" r="3.5"/><circle class="nbd" cx="${cx+6}" cy="${cy}" r="3.5"/>`:`<circle class="nbd" cx="${cx}" cy="${cy-6}" r="3.5"/><circle class="nbd" cx="${cx}" cy="${cy+6}" r="3.5"/>`}
+function mol(at,bo,ln,ex='',w=420){let s='';
+ at.forEach(a=>{s+=`<text class="sym" x="${a.x}" y="${a.y||70}">${a.s}</text>`;if(!a.n)for(const k of 'trbl')s+=pr(a.x,(a.y||70)-8,a[k]||0,k,ln)});
+ bo.forEach(([i,j,n])=>{const x1=at[i].x+17,x2=at[j].x-17,m=(x1+x2)/2;for(let k=0;k<n;k++){const y=62+(k-(n-1)/2)*8;
+  s+=ln?`<line class="bnd" x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/>`:`<circle class="bnd" cx="${m-6}" cy="${y}" r="3.5"/><circle class="bnd" cx="${m+6}" cy="${y}" r="3.5"/>`}});
+ return`<svg viewBox="0 0 ${w} 130" role="img">${s}${ex}</svg>`}
+const TX=(x,y,t,c='')=>`<text class="tx ${c}" x="${x}" y="${y}">${t}</text>`;
+const EN='<details><summary>Tabelle der Elektronegativitäten (EN)</summary><table><tr><th>H</th><th>C</th><th>S</th><th>Br</th><th>Cl</th><th>N</th><th>O</th><th>F</th></tr><tr><td>2,2</td><td>2,6</td><td>2,6</td><td>3,0</td><td>3,2</td><td>3,0</td><td>3,4</td><td>4,0</td></tr></table></details>';
+const SK=(m,t)=>{const P=m=>m<=.5?20+m/.5*133:m<=1.5?153+(m-.5)*154:307+Math.min((m-1.5)/2.5,1)*133;
+ const sg=[[20,153,'unpolar','0 bis 0,5','--ok'],[153,307,'polar','0,5 bis 1,5','--b'],[307,440,'Ionenbindung','über 1,5','--a']];
+ return`<svg viewBox="0 0 460 145" role="img">`+sg.map(([x1,x2,n,r,c])=>`<rect x="${x1}" y="48" width="${x2-x1}" height="18" rx="3" style="fill:var(${c});opacity:.5"/>${TX((x1+x2)/2,34,n)}${TX((x1+x2)/2,90,r)}`).join('')+
+ [20,153,307,440].map(x=>`<line x1="${x}" x2="${x}" y1="44" y2="70" style="stroke-width:2"/>`).join('')+
+ (m!=null?`<circle cx="${P(m)}" cy="57" r="10" style="fill:var(--ink)"/>${TX(Math.max(60,Math.min(400,P(m))),128,t)}`:'')+'</svg>'};
+const NUM=s=>{s=N(s);const m=s.match(/\d+/);return m?parseInt(m[0]):/eins|\bein\b/.test(s)?1:/zwei/.test(s)?2:/drei/.test(s)?3:0};
+const LEG='<br><b style="color:var(--b)">Orange:</b> bindende bzw. einzelne Elektronen. <b style="color:var(--a)">Türkis:</b> nicht-bindende Elektronenpaare.';
+/* ---- Aufgaben ---- */
+const T={
+A1:{c:'A',name:'A1',h:'Brom-Molekül: drei Darstellungen',q:'Beschreibe die drei Darstellungen für das Brom-Molekül: Br₂, die Punktschreibweise und die Valenzstrichformel. Was sagt jede Darstellung über die Atome und Elektronen aus?',
+ f:[['a','Br₂: Was erfährst du über die Atome im Molekül?','area'],['b','Punktschreibweise (jedes Br-Atom mit Punkten): Beschreibe die Elektronen eines Br-Atoms. Wie viele sind es, wie sind sie angeordnet?','area'],['c','Valenzstrichformel: Was bedeuten der Strich zwischen den Atomen und die Striche an den Atomen?','area']],
+ chk:v=>[[has(v.a,/atom/)&&has(v.a,/\b2\b|zwei/),'Br₂: Das Molekül besteht aus zwei Br-Atomen.','Br₂: Sage, wie viele Atome das Molekül enthält und von welchem Element.'],
+  [has(v.b,/7|sieben|valenz|aussen/)&&has(v.b,/einzel|ungepaart|paar|\b1\b|ein elektron/),'Punktschreibweise: 7 Valenzelektronen, davon 3 Paare und ein einzelnes (ungepaartes) Elektron.','Punktschreibweise: Nenne die Anzahl der Valenzelektronen (7) und wie viele davon Paare bzw. einzeln sind.'],
+  [has(v.c,/bindend|verbind|gemeinsam/)&&has(v.c,/nicht|frei/),'Valenzstrichformel: Der Strich zwischen den Atomen ist das bindende Elektronenpaar, die Striche an den Atomen sind nicht-bindende Elektronenpaare.','Valenzstrichformel: Unterscheide den Strich zwischen den Atomen (bindendes Paar) von den Strichen an den Atomen (nicht-bindende Paare).']],
+ s:[{t:'Molekülformel',w:'Br₂ ist die <b>Molekülformel</b>. Die tiefgestellte Zahl gibt an, wie viele Atome eines Elements im Molekül stecken.',v:()=>mol([{s:'Br',x:150,n:1},{s:'Br',x:270,n:1}],[[0,1,1]],1,TX(210,112,'Br₂')),
+   q:'Was sagt die tiefgestellte 2 in Br₂ aus?',o:['Das Molekül besteht aus 2 Br-Atomen.','Brom hat 2 Valenzelektronen.','Brom ist zweifach geladen.'],a:0,tip:'Tiefgestellte Zahlen zählen Atome, keine Elektronen und keine Ladungen.'},
+  {t:'Punktschreibweise (Lewis)',w:'Brom steht in der VII. Hauptgruppe, hat also <b>7 Valenzelektronen</b>. Drei Paare und ein <b>einzelnes</b> Elektron. Nur Valenzelektronen werden gezeichnet.',
+   v:()=>mol([{s:'Br',x:140,t:2,b:2,l:2,r:1},{s:'Br',x:280,t:2,b:2,r:2,l:1}],[]),q:'Wie viele einzelne (ungepaarte) Elektronen hat jedes Br-Atom?',o:['0','1','3','7'],a:1,tip:'Zähle: 7 Elektronen, davon bilden 3 Paare 6. Was bleibt übrig?'},
+  {t:'Das bindende Elektronenpaar',w:'Die beiden einzelnen Elektronen bilden ein <b>gemeinsames Elektronenpaar</b>: das <b>bindende</b> Elektronenpaar. Es gehört beiden Atomen und hält sie zusammen.',
+   v:()=>mol([{s:'Br',x:140,t:2,b:2,l:2},{s:'Br',x:280,t:2,b:2,r:2}],[[0,1,1]],0),q:'Wie viele bindende Elektronenpaare hat Br₂?',o:['1','2','3','6'],a:0,tip:'Die Atome teilen sich genau das Paar zwischen ihnen.'},
+  {t:'Valenzstrichformel',w:'Jeder Strich steht für ein Elektronenpaar. Der Strich <b>zwischen</b> den Atomen ist das bindende Paar, die Striche <b>an</b> den Atomen sind <b>nicht-bindende</b> Elektronenpaare.',
+   v:()=>mol([{s:'Br',x:140,t:2,b:2,l:2},{s:'Br',x:280,t:2,b:2,r:2}],[[0,1,1]],1),q:'Wie viele nicht-bindende Elektronenpaare hat jedes Br-Atom?',o:['1','2','3','4'],a:2,tip:'Zähle die Striche an einem Atom, ohne den Strich zwischen den Atomen.'},
+  {t:'Jetzt du: Cl₂',w:'Chlor steht ebenfalls in der VII. Hauptgruppe.',v:()=>mol([{s:'Cl',x:140,t:2,b:2,l:2},{s:'Cl',x:280,t:2,b:2,r:2}],[[0,1,1]],1),
+   q:'Wie viele nicht-bindende Elektronenpaare hat das ganze Cl₂-Molekül?',o:['3','6','7','1'],a:1,tip:'Wie bei Br₂: 3 pro Atom. Wie viele Atome hat das Molekül?'}]},
+A2:{c:'A',name:'A2',h:'Edelgasregel: F₂, O₂, N₂',q:'Begründe mithilfe der Edelgasregel, dass die zweiatomigen Moleküle Fluor F₂, Sauerstoff O₂ und Stickstoff N₂ unterschiedlich viele bindende Elektronenpaare haben.',
+ f:[['f','Bindende Elektronenpaare in F₂','input'],['o','Bindende Elektronenpaare in O₂','input'],['n','Bindende Elektronenpaare in N₂','input'],['g','Begründung','area']],
+ chk:v=>[[NUM(v.f)==1,'F₂: 1 bindendes Paar.','F₂ stimmt noch nicht.'],[NUM(v.o)==2,'O₂: 2 bindende Paare.','O₂ stimmt noch nicht.'],[NUM(v.n)==3,'N₂: 3 bindende Paare.','N₂ stimmt noch nicht.'],
+  [has(v.g,/oktett|edelgas|\b8\b|acht/)&&has(v.g,/fehl|brauch|gemeinsam|paar|einzel|ungepaart|frei|bilden/),'Begründung: Die Atome erreichen durch gemeinsame Elektronenpaare 8 Valenzelektronen (Oktett).','Begründung: Nenne die Edelgasregel (8 Valenzelektronen) und wie die Atome sie durch gemeinsame Elektronenpaare erreichen.']],
+ s:[{t:'Valenzelektronen ablesen',w:'Die Hauptgruppennummer ist die Zahl der Valenzelektronen: F steht in der VII. Hauptgruppe, O in der VI., N in der V.',v:()=>'<svg viewBox="0 0 420 120"><text class="tx" x="70" y="40">F: VII</text><text class="tx" x="210" y="40">O: VI</text><text class="tx" x="350" y="40">N: V</text><text class="tx" x="70" y="85">7 e⁻</text><text class="tx" x="210" y="85">6 e⁻</text><text class="tx" x="350" y="85">5 e⁻</text></svg>',
+   q:'Woran liest du die Zahl der Valenzelektronen ab?',o:['An der Hauptgruppennummer','An der Periodennummer','An der Massenzahl'],a:0,tip:'Die römische Zahl über der Spalte im Periodensystem.'},
+  {t:'Wie viele fehlen bis 8?',w:'Nach der Edelgasregel will jedes Atom <b>8 Valenzelektronen</b> haben. Fehlende Elektronen = 8 minus Valenzelektronen.',v:()=>'<svg viewBox="0 0 420 120"><text class="tx" x="70" y="50">F: 8−7 = 1</text><text class="tx" x="210" y="50">O: 8−6 = 2</text><text class="tx" x="350" y="50">N: 8−5 = 3</text></svg>',
+   q:'Was bedeutet die Rechnung 8 − 5 = 3 bei N?',o:['Dem N-Atom fehlen 3 Elektronen bis zum Oktett.','N hat 3 Valenzelektronen.','N bildet 8 Bindungen.'],a:0,tip:'8 ist das Oktett, 5 Elektronen sind schon da.'},
+  {t:'Gemeinsame Paare bilden',w:'Jedes Atom hat ein einzelnes Elektron pro fehlendem Elektron. Zwei einzelne Elektronen bilden ein <b>gemeinsames Elektronenpaar</b>, das beiden Atomen gehört. Rechnung: F: 1 fehlt → 1 Paar. O: 2 fehlen → 2 Paare. N: 3 fehlen → 3 Paare.',
+   v:()=>mol([{s:'F',x:90,t:2,b:2,l:2},{s:'F',x:230,t:2,b:2,r:2}],[[0,1,1]],1,TX(160,122,'F₂: 1 bindendes Paar'))+mol([{s:'O',x:90,t:2,l:2},{s:'O',x:230,t:2,r:2}],[[0,1,2]],1,TX(160,122,'O₂: 2 bindende Paare'))+mol([{s:'N',x:90,l:2},{s:'N',x:230,r:2}],[[0,1,3]],1,TX(160,122,'N₂: 3 bindende Paare')),
+   q:'Warum hat N₂ drei bindende Elektronenpaare?',o:['Jedem N-Atom fehlen 3 Elektronen, also 3 gemeinsame Paare.','N hat 3 Valenzelektronen.','N₂ hat 3 Atome.'],a:0,tip:'Fehlende Elektronen bestimmen die Zahl der gemeinsamen Paare.'},
+  {t:'Nachzählen: Oktett erreicht?',w:'Rechnung für ein N-Atom: 3 bindende Paare · 2 Elektronen + 1 nicht-bindendes Paar · 2 Elektronen = 8 Elektronen. Das gemeinsame Paar zählt für beide Atome.',v:()=>mol([{s:'N',x:140,l:2},{s:'N',x:280,r:2}],[[0,1,3]],1,TX(210,118,'3·2 + 2 = 8 Elektronen')),
+   q:'Was zeigt die Rechnung 3·2 + 2 = 8?',o:['Das N-Atom erreicht das Oktett.','N hat 8 Valenzelektronen im Grundzustand.','N bildet 8 Bindungen.'],a:0,tip:'8 Elektronen um das Atom bedeuten: Edelgasregel erfüllt.'},
+  {t:'Jetzt du: P₂',w:'Phosphor steht in der V. Hauptgruppe: 5 Valenzelektronen. Rechnung: 8 − 5 = 3 Elektronen fehlen, also 3 gemeinsame Paare.',v:()=>'<svg viewBox="0 0 420 70"><text class="tx" x="210" y="40">P₂: P in der V. Hauptgruppe</text></svg>',
+   q:'Wie viele bindende Elektronenpaare hat das Molekül P₂?',o:['1','2','3','5'],a:2,tip:'Wie bei N₂: 8 − 5 = ?'}]},
+B1:{c:'B',name:'B1',h:'Polar oder unpolar?',q:'Entscheide jeweils begründet, ob die Bindungen polar oder unpolar sind: H–Br, C–S, O–H.',hint:'Schreibe ΔEN einfach als „delta EN“.',
+ f:[['a','H–Br (polar oder unpolar, mit Begründung)','area'],['b','C–S','area'],['c','O–H','area']],
+ chk:v=>[[has(v.a,/polar/)&&!has(v.a,/unpolar/)&&has(v.a,/en|elektroneg|differenz|0,8/),'H–Br: polar (ΔEN = 0,8).','H–Br: Entscheide über ΔEN (3,0 − 2,2) und nenne die Differenz.'],
+  [has(v.b,/unpolar/)&&has(v.b,/en|elektroneg|differenz|0\b|null|gleich/),'C–S: unpolar (ΔEN = 0).','C–S: Berechne ΔEN. Beide Atome haben denselben EN-Wert.'],
+  [has(v.c,/polar/)&&!has(v.c,/unpolar/)&&has(v.c,/en|elektroneg|differenz|1,2/),'O–H: polar (ΔEN = 1,2).','O–H: Entscheide über ΔEN mit den EN-Werten aus der Tabelle.']],
+ s:[{t:'Welche Bindungsart?',w:'Nichtmetall + Nichtmetall = <b>Elektronenpaarbindung</b>. Erst dann fragst du, ob sie polar oder unpolar ist.'+EN,v:()=>'<svg viewBox="0 0 420 70"><text class="tx" x="210" y="40">H–Br: H und Br sind Nichtmetalle</text></svg>',
+   q:'Welche Bindungsart hat H–Br?',o:['Metallbindung','Ionenbindung','Elektronenpaarbindung'],a:2,tip:'Beide Partner sind Nichtmetalle.'},
+  {t:'ΔEN berechnen',w:'ΔEN = größerer EN-Wert − kleinerer EN-Wert. Für H–Br: Br 3,0 und H 2,2.'+EN,v:()=>'<svg viewBox="0 0 420 70"><text class="tx" x="210" y="40">ΔEN = 3,0 − 2,2 = ?</text></svg>',
+   q:'Wie groß ist ΔEN bei H–Br?',o:['0,2','0,8','5,2'],a:1,tip:'Subtrahiere, addiere nicht.'},
+  {t:'Auf der Skala einordnen',w:'0 bis 0,5: unpolar. 0,5 bis 1,5: polar. Über 1,5: Ionenbindung.',v:()=>SK(.8,'ΔEN = 0,8'),q:'Wie ist die Bindung H–Br einzuordnen?',o:['unpolar','polar','Ionenbindung'],a:1,tip:'0,8 liegt zwischen 0,5 und 1,5.'},
+  {t:'Teilladungen eintragen',w:'Das Elektronenpaar liegt näher beim Atom mit größerer EN. Dieses Atom wird <b>δ−</b>, das andere <b>δ+</b>.',
+   v:()=>mol([{s:'H',x:140,n:1},{s:'Br',x:280,n:1}],[[0,1,1]],1,TX(140,28,'δ+','pl')+TX(280,28,'δ−','mi')+'<line x1="170" x2="250" y1="104" y2="104" style="stroke:var(--b)"/>'+TX(210,124,'Elektronen wandern zu Br')),
+   q:'Welches Atom bekommt in H–Br die Teilladung δ−?',o:['H','Br'],a:1,tip:'Welches Atom hat die größere EN?'},
+  {t:'C–S und O–H prüfen',w:'C: 2,6; S: 2,6; O: 3,4; H: 2,2.'+EN,v:()=>SK(0,'C–S: ΔEN = 0'),q:'Wie lautet das Ergebnis für C–S?',o:['ΔEN = 0, unpolar','ΔEN = 0,8, polar','ΔEN = 5,2, Ionenbindung'],a:0,tip:'Beide Atome haben den gleichen EN-Wert, ihre Differenz ist 0.'},
+  {t:'Jetzt du: H–Cl',w:'EN: H 2,2; Cl 3,2.'+EN,v:()=>SK(1,'ΔEN = 1,0'),q:'Ist H–Cl polar oder unpolar?',o:['unpolar, ΔEN = 0,2','polar, ΔEN = 1,0','Ionenbindung, ΔEN = 5,4'],a:1,tip:'3,2 − 2,2 = 1,0. In welchem Bereich liegt das?'}]},
+B2:{c:'B',name:'B2',h:'Dipol oder kein Dipol?',q:'Bestimme begründet die Dipoleigenschaften folgender Moleküle: H₂, Br₂, HBr, HF und CCl₄.',hint:'Schreibe ΔEN einfach als „delta EN“.',
+ f:[['a','H₂','sel'],['b','Br₂','sel'],['c','HBr','sel'],['d','HF','sel'],['e','CCl₄','sel'],['g','Begründe deine Entscheidung für CCl₄','area']],
+ chk:v=>[[v.a=='n','H₂: kein Dipol, die Bindung ist unpolar (ΔEN = 0).','H₂: beide Atome sind gleich, ΔEN = 0.'],[v.b=='n','Br₂: kein Dipol, unpolare Bindung.','Br₂: beide Atome sind gleich, ΔEN = 0.'],
+  [v.c=='j','HBr: Dipol, eine polare Bindung ohne Gegenpol.','HBr: Die einzige Bindung ist polar, nichts gleicht sie aus.'],[v.d=='j','HF: Dipol (ΔEN = 1,8; beide Nichtmetalle, stark polare Elektronenpaarbindung).','HF: Die einzige Bindung ist stark polar.'],
+  [v.e=='n','CCl₄: kein Dipol.','CCl₄: Prüfe die Geometrie (VSEPR).'],[has(v.g,/symmetr|tetraeder|aufheb|ausgleich|schwerpunkt|zusammen/),'Begründung für CCl₄ nennt Symmetrie bzw. Ladungsschwerpunkte.','Für CCl₄ fehlt die Begründung mit Geometrie und Symmetrie (Ladungsschwerpunkte fallen zusammen).']],
+ s:[{t:'Sind die Bindungen polar?',w:'Bei gleichen Atomen ist ΔEN = 0: unpolare Bindung, <b>kein Dipol</b> (H₂, Br₂).'+EN,v:()=>mol([{s:'Br',x:140,t:2,b:2,l:2},{s:'Br',x:280,t:2,b:2,r:2}],[[0,1,1]],1,TX(210,124,'ΔEN = 0')),q:'Wie groß ist ΔEN in Br₂?',o:['0','0,8','3,0'],a:0,tip:'Zwei gleiche Atome haben gleiche EN.'},
+  {t:'Zweiatomig mit polarer Bindung',w:'HBr und HF haben nur <b>eine</b> Bindung. Sie ist polar (HBr: 0,8; HF: 1,8; beide Nichtmetalle, also Elektronenpaarbindung). Nichts gleicht sie aus: <b>Dipol</b>.',
+   v:()=>mol([{s:'H',x:140,n:1},{s:'F',x:280,n:1}],[[0,1,1]],1,TX(140,28,'δ+','pl')+TX(280,28,'δ−','mi')+'<line x1="140" x2="250" y1="100" y2="100" style="stroke:var(--b)"/><path d="M140 94v12" class="hl"/><path d="M250 100l-10-6v12z" style="fill:var(--b)"/>'),
+   q:'Warum ist HF ein Dipol-Molekül?',o:['Die eine polare Bindung wird nicht ausgeglichen.','HF besitzt vier Atome.','HF enthält ein Metall.'],a:0,tip:'Es gibt nur eine Bindung. Wer könnte sie ausgleichen?'},
+  {t:'Mehr als zwei Atome: Geometrie',w:'Bei CCl₄ ist ΔEN(C–Cl) = 3,2 − 2,6 = 0,6, also polar. Dann entscheidet die Form. VSEPR: vier Bindungspartner, keine nicht-bindenden Paare am C = <b>Tetraeder</b>.',
+   v:()=>'<svg viewBox="0 0 420 200"><g style="stroke:var(--b);stroke-width:3"><line x1="210" y1="95" x2="210" y2="25"/><line x1="210" y1="95" x2="90" y2="165"/><line x1="210" y1="95" x2="330" y2="165"/><line x1="210" y1="95" x2="235" y2="180" stroke-dasharray="5 5"/></g><text class="sym" x="210" y="108">C</text><text class="tx mi" x="210" y="18">Cl</text><text class="tx mi" x="80" y="185">Cl</text><text class="tx mi" x="340" y="185">Cl</text><text class="tx mi" x="250" y="195">Cl</text></svg>',
+   q:'Welche Form hat CCl₄ nach VSEPR?',o:['linear','gewinkelt','Tetraeder'],a:2,tip:'4 Bindungspartner um ein Zentralatom: Dreh das Bild im Kopf.'},
+  {t:'Ladungsschwerpunkte',w:'Die vier gleichen Bindungsdipole zeigen vom Zentrum in alle Richtungen des Tetraeders. Sie gleichen sich aus: Schwerpunkt der δ+ und der δ− fallen zusammen, <b>kein Dipol</b>.',
+   v:()=>'<svg viewBox="0 0 420 130"><text class="tx" x="210" y="40">Pfeile gleich lang, gleichmäßig verteilt</text><text class="tx pl" x="210" y="80">Summe = 0</text><text class="tx" x="210" y="115">Schwerpunkt δ+ = Schwerpunkt δ−</text></svg>',
+   q:'Warum ist CCl₄ trotz polarer Bindungen kein Dipol?',o:['Die Bindungen sind alle unpolar.','Durch die symmetrische Form heben sich die Bindungsdipole auf.','Cl hat keine Elektronegativität.'],a:1,tip:'Polar sind die Bindungen. Die Frage ist, was die Form daraus macht.'},
+  {t:'Jetzt du: CO₂',w:'CO₂ ist linear gebaut (O=C=O). ΔEN C–O = 0,8.',v:()=>mol([{s:'O',x:100,n:1},{s:'C',x:210,n:1},{s:'O',x:320,n:1}],[[0,1,2],[1,2,2]],1,TX(100,28,'δ−','mi')+TX(210,28,'δ+','pl')+TX(320,28,'δ−','mi')),
+   q:'Ist CO₂ ein Dipol-Molekül?',o:['Ja, die Bindungen sind polar.','Nein, linear und symmetrisch: die Bindungsdipole heben sich auf.'],a:1,tip:'Zwei gleiche Pfeile in entgegengesetzte Richtungen.'}]},
+B3:{c:'B',name:'B3',h:'Wasserstoffbrücke bei HF',q:'Skizziere die Valenzstrichformeln zweier Fluorwasserstoff-Moleküle und zeichne eine Wasserstoffbrücke zwischen ihnen ein.',f:[],
+ hint:'Diese Aufgabe zeichnest du auf Papier. Die Tippkarte zeigt dir die fertige Zeichnung. Mit „Schritt für Schritt“ baust du sie selbst auf.',
+ desc:'<ol><li>Zeichne zwei HF-Moleküle nebeneinander: H–F und H–F, mit einem Strich zwischen H und F (bindendes Elektronenpaar).</li><li>Zeichne an jedes F-Atom drei nicht-bindende Elektronenpaare als Striche (oben, unten und an der Seite, die vom H wegzeigt).</li><li>Schreibe δ+ an jedes H und δ− an jedes F.</li><li>Verbinde das F des linken Moleküls mit dem H des rechten Moleküls durch eine gestrichelte Linie. Das ist die Wasserstoffbrücke. Die Moleküle liegen dafür auf einer Linie: H–F ··· H–F.</li></ol>',
+ s:[{t:'Valenzstrichformel von HF',w:'F hat 7 Valenzelektronen, H hat 1. Ein bindendes Paar (Strich H–F), am F bleiben 3 <b>nicht-bindende</b> Paare.',v:()=>mol([{s:'H',x:140},{s:'F',x:280,t:2,b:2,r:2}],[[0,1,1]],1),q:'Wie viele nicht-bindende Elektronenpaare hat F in HF?',o:['1','2','3','4'],a:2,tip:'7 Valenzelektronen − 1 für die Bindung = 6 Elektronen = ? Paare.'},
+  {t:'Teilladungen',w:'F hat die größere EN (4,0 gegenüber 2,2): F wird δ−, H wird δ+.',v:()=>mol([{s:'H',x:140},{s:'F',x:280,t:2,b:2,r:2}],[[0,1,1]],1,TX(140,28,'δ+','pl')+TX(280,28,'δ−','mi')),q:'Welches Atom in HF trägt δ+?',o:['H','F'],a:0,tip:'Das Atom mit der kleineren EN wird positiver.'},
+  {t:'Zwei Moleküle nebeneinander',w:'Entgegengesetzte Teilladungen ziehen sich an: das δ+ am H des einen Moleküls und das δ− am F des anderen.',
+   v:()=>mol([{s:'H',x:40},{s:'F',x:120,t:2,b:2,r:2},{s:'H',x:260},{s:'F',x:340,t:2,b:2,r:2}],[[0,1,1],[2,3,1]],1,TX(40,28,'δ+','pl')+TX(120,28,'δ−','mi')+TX(260,28,'δ+','pl')+TX(340,28,'δ−','mi'),380),
+   q:'Welche beiden Atome ziehen sich zwischen den Molekülen an?',o:['H und H','F und F','H des einen und F des anderen Moleküls'],a:2,tip:'Plus zieht Minus an.'},
+  {t:'Wasserstoffbrücke einzeichnen',w:'Die Wasserstoffbrücke wird <b>gestrichelt</b> gezeichnet, vom H zum F des Nachbarmoleküls (am nicht-bindenden Elektronenpaar).',
+   v:()=>mol([{s:'H',x:40},{s:'F',x:120,t:2,b:2,r:2},{s:'H',x:260},{s:'F',x:340,t:2,b:2,r:2}],[[0,1,1],[2,3,1]],1,'<line class="ds" x1="160" x2="243" y1="62" y2="62"/>'+TX(200,50,'H-Brücke','pl')+TX(40,28,'δ+','pl')+TX(120,28,'δ−','mi')+TX(260,28,'δ+','pl')+TX(340,28,'δ−','mi'),380),
+   q:'Wie wird die Wasserstoffbrücke gezeichnet?',o:['als durchgezogener Strich','als gestrichelte Linie','als Pfeil nach außen'],a:1,tip:'Sie ist viel schwächer als eine Elektronenpaarbindung.'},
+  {t:'Jetzt du: Welche Stoffe?',w:'Wasserstoffbrücken entstehen, wenn H an F, O oder N gebunden ist und das Nachbarmolekül ein nicht-bindendes Paar an F, O oder N hat.',v:()=>'<svg viewBox="0 0 420 70"><text class="tx" x="210" y="40">CH₄, H₂O oder HBr?</text></svg>',q:'Welche Stoffe bilden untereinander Wasserstoffbrücken?',o:['CH₄','H₂O','HBr'],a:1,tip:'H muss an F, O oder N gebunden sein.'}]}
+};
+/* ---- Oberfläche ---- */
+let cur=null,st=0;
+const nav=$('#nav'),app=$('#app');
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.textContent=T[k].name;b.className=T[k].c;b.onclick=()=>show(k);nav.appendChild(b)});
+function fld([id,l,t]){const i=`f_${id}`;return`<label class="lab" for="${i}">${l}</label>`+(t=='sel'?`<select id="${i}"><option value="">– wählen –</option><option value="j">Dipol</option><option value="n">kein Dipol</option></select>`:t=='input'?`<input id="${i}" inputmode="numeric" autocomplete="off">`:`<textarea id="${i}" autocomplete="off"></textarea>`)}
+function show(k){cur=k;st=0;[...nav.children].forEach((b,i)=>b.setAttribute('aria-current',Object.keys(T)[i]==k));const t=T[k],own=t.f.length>0;
+ app.innerHTML=`<section class="card task ${t.c}"><h2 style="margin:0 0 4px">${t.name}: ${t.h}</h2><p>${t.q}</p>${t.hint?`<p class="sub">${t.hint}</p>`:''}${own?`<p class="sub">Tippe deine Lösung ein. Du kannst auch das Mikrofon deiner iPad-Tastatur zum Diktieren benutzen.</p>${t.f.map(fld).join('')}<button class="btn" id="chk">Lösung prüfen</button><div id="fb" aria-live="polite"></div>`:`<details><summary>Tippkarte: So sieht die Zeichnung aus</summary><div class="know">${t.desc}</div>${t.s[3].v()}</details><button class="btn B" id="go">Schritt für Schritt aufbauen</button>`}</section><div id="guide"></div>`;
+ if(own)$('#chk').onclick=check;else $('#go').onclick=()=>{st=0;step();$('#guide').scrollIntoView({behavior:'smooth'})};window.scrollTo(0,0)}
+function check(){const t=T[cur],v={};t.f.forEach(([id])=>v[id]=$('#f_'+id).value);const r=t.chk(v),n=r.filter(x=>x[0]).length,all=n==r.length;
+ const cls=all?'ok':n?'part':'no',h=all?'Richtig! Alle Teile stimmen.':n?'Teilweise richtig.':'Noch nicht richtig. Das ist ein guter Startpunkt.';
+ $('#fb').innerHTML=`<div class="fb ${cls}"><b>${h}</b><ul>${r.map(x=>`<li>${x[0]?'✓ ':'✗ '}${x[0]?x[1]:x[2]}</li>`).join('')}</ul></div><p>${all?'Du kannst die Aufgabe zur Vertiefung trotzdem Schritt für Schritt durchgehen.':'Möchtest du die Aufgabe gemeinsam Schritt für Schritt lösen?'}</p><button class="btn ${T[cur].c=='B'?'B':''}" id="go">Schritt für Schritt lösen</button>`;
+ $('#go').onclick=()=>{st=0;step();$('#guide').scrollIntoView({behavior:'smooth'})}}
+function step(){const t=T[cur],s=t.s[st];
+ $('#guide').innerHTML=`<section class="card task ${t.c}"><div class="prog" aria-label="Schritt ${st+1} von ${t.s.length}">${t.s.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><h3 style="margin:0">Schritt ${st+1}: ${s.t}</h3><div class="know">${s.w}</div>${s.v()}<p><b>${s.q}</b></p><div id="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="sf" aria-live="polite"></div><details><summary>Tippkarte</summary><div class="know">${s.tip}</div></details></section>`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,s))}
+function pick(b,s){const ok=+b.dataset.i==s.a;if(ok){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('good');
+  const last=st==T[cur].s.length-1;let gl='';document.querySelectorAll('#guide svg').forEach(v=>{if(v.querySelector('.bnd,.nbd,.sgl')){v.classList.add('glow');gl=LEG}});$('#sf').innerHTML=`<div class="fb ok"><b>Genau!</b>${gl}</div><button class="btn ${T[cur].c=='B'?'B':''}" id="nx">${last?'Zurück zur Aufgabe':'Weiter'}</button>`;
+  $('#nx').onclick=()=>{if(last){($('#fb')||$('#app')).scrollIntoView({behavior:'smooth'});$('#guide').innerHTML='<section class="card"><b>Geschafft!</b> Du hast alle Schritte gelöst. '+(T[cur].f.length?'Versuche jetzt deine Lösung oben noch einmal und prüfe sie erneut.':'Zeichne die Moleküle jetzt noch einmal selbst auf Papier.')+'</section>'}else{st++;step();$('#guide').scrollIntoView({behavior:'smooth'})}}}
+ else{b.classList.add('bad');$('#sf').innerHTML=`<div class="fb part">Noch nicht ganz. ${s.tip}</div>`}}
+show('A1');
+</script></body></html>
